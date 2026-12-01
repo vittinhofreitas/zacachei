@@ -1,0 +1,6 @@
+{
+  "name": "Achados & Perdidos Digital",
+  "description": "Sistema escolar de Achados e Perdidos desenvolvido pelas turmas do 1º Ano C e D de Desenvolvimento de Sistemas para a Feira das Profissões (Dia D).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

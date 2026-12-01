@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta institucional da escola */
+  --color-azul-escuro: #2E3A87;
+  --color-azul-ciano: #0095DA;
+  --color-vinho-alerta: #7B373D;
+  --color-fundo-suave: #F8FAFC;
+
+  /* Família tipográfica (Display, Corpo e Dados/Protocolos) */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Respeita preferência do usuário por movimento reduzido */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Oculta barra de rolagem horizontal mantendo acessibilidade no carrossel de filtros mobile */
+.sem-barra-rolagem {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sem-barra-rolagem::-webkit-scrollbar {
+  display: none;
+}
