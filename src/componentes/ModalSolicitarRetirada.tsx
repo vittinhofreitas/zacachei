@@ -173,7 +173,7 @@ export function ModalSolicitarRetirada({
           {solicitacaoEnviada ? (
             /* Tela de confirmação usando a própria etiqueta #AP do item */
             <div className="space-y-5 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#007A33]/10 text-[#007A33]">
                 <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
               </div>
 
@@ -203,7 +203,7 @@ export function ModalSolicitarRetirada({
                   {codigoCopiado ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-emerald-600"
+                        className="h-3.5 w-3.5 text-[#007A33]"
                         aria-hidden="true"
                       />
                       Código copiado

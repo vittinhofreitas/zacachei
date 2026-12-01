@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { KeyRound, Lock, ShieldCheck } from 'lucide-react';
 import { PIN_PADRAO_GESTAO } from '../dados/itensIniciais';
+import { CAMINHO_LOGO_CEZG } from './CabecalhoSistema';
 
 interface PropriedadesTelaAcessoGestao {
   aoAutenticarComPin: (pinDigitado: string) => boolean;
@@ -18,6 +19,7 @@ export function TelaAcessoGestao({
 }: PropriedadesTelaAcessoGestao) {
   const [pinDigitado, definirPinDigitado] = useState('');
   const [mensagemErro, definirMensagemErro] = useState('');
+  const [erroLogo, definirErroLogo] = useState(false);
 
   function enviarPin(evento: FormEvent) {
     evento.preventDefault();
@@ -38,9 +40,18 @@ export function TelaAcessoGestao({
     >
       <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2E3A87]/10 text-[#2E3A87]">
-            <Lock className="h-6 w-6" aria-hidden="true" />
-          </div>
+          {!erroLogo ? (
+            <img
+              src={CAMINHO_LOGO_CEZG}
+              alt="Logo oficial do CETI Zacarias de Góis"
+              onError={() => definirErroLogo(true)}
+              className="h-14 w-14 rounded-xl object-contain ring-1 ring-slate-200"
+            />
+          ) : (
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2E3A87]/10 text-[#2E3A87]">
+              <Lock className="h-6 w-6" aria-hidden="true" />
+            </div>
+          )}
 
           <h2 className="mt-4 text-xl font-bold text-[#2E3A87]">
             Acesso ao Painel da Gestão

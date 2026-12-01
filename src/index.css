@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta institucional da escola */
+  /* Paleta institucional do CEZG e da SEDUC Piauí */
   --color-azul-escuro: #2E3A87;
   --color-azul-ciano: #0095DA;
   --color-vinho-alerta: #7B373D;
+  --color-verde-seduc: #007A33;
+  --color-amarelo-seduc: #F5B800;
   --color-fundo-suave: #F8FAFC;
 
   /* Família tipográfica (Display, Corpo e Dados/Protocolos) */

@@ -72,7 +72,7 @@ export function IndicadoresResumo({
             <p className="text-xs font-medium text-slate-600 sm:text-sm">
               Itens devolvidos
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold text-emerald-700 tabular-nums sm:text-3xl">
+            <p className="mt-1.5 font-mono text-2xl font-semibold text-[#007A33] tabular-nums sm:text-3xl">
               {totalDevolvidos}
             </p>
             <p className="mt-1 hidden text-xs text-slate-500 sm:block">

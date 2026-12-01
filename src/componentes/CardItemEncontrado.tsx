@@ -158,23 +158,23 @@ export function CardItemEncontrado({
           )}
 
           {item.status === 'devolvido' && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-900">
+            <div className="rounded-xl border border-[#007A33]/25 bg-[#007A33]/6 px-3.5 py-2.5 text-xs text-[#005C26]">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 font-semibold">
+                <span className="flex items-center gap-1.5 font-semibold text-[#007A33]">
                   <CheckCircle2
-                    className="h-3.5 w-3.5 shrink-0 text-emerald-700"
+                    className="h-3.5 w-3.5 shrink-0 text-[#007A33]"
                     aria-hidden="true"
                   />
                   Devolvido ao dono
                 </span>
                 {item.dataHoraDevolucao && (
-                  <span className="font-mono text-[11px] font-medium text-emerald-800 tabular-nums">
+                  <span className="font-mono text-[11px] font-medium text-[#007A33] tabular-nums">
                     {item.dataHoraDevolucao}
                   </span>
                 )}
               </div>
               {item.entregueParaNome && (
-                <p className="mt-1 truncate text-[11px] text-emerald-800/90">
+                <p className="mt-1 truncate text-[11px] text-[#005C26]/90">
                   Retirado por {item.entregueParaNome}
                   {item.entregueParaTurma ? ` (${item.entregueParaTurma})` : ''}
                 </p>

@@ -225,7 +225,7 @@ export function PainelGestao({
               aria-label="Taxa de devolução de itens"
             >
               <div
-                className="h-full rounded-full bg-[#0095DA] transition-all duration-300"
+                className="h-full rounded-full bg-[#007A33] transition-all duration-300"
                 style={{ width: `${taxaDeDevolucao}%` }}
               />
             </div>
@@ -246,7 +246,7 @@ export function PainelGestao({
             </div>
             <div className="rounded-lg bg-[#F8FAFC] p-2">
               <dt className="text-[11px] text-slate-500">Devolvidos</dt>
-              <dd className="mt-0.5 font-mono text-lg font-semibold text-emerald-700 tabular-nums">
+              <dd className="mt-0.5 font-mono text-lg font-semibold text-[#007A33] tabular-nums">
                 {totalDevolvidos}
               </dd>
             </div>
@@ -480,7 +480,7 @@ export function PainelGestao({
           </div>
         ) : (
           <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#007A33]/10 text-[#007A33]">
               <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
             </div>
             <h4 className="mt-3 text-base font-bold text-[#2E3A87]">

@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
-import { CabecalhoSistema } from './componentes/CabecalhoSistema';
+import {
+  CAMINHO_LOGO_CEZG,
+  CAMINHO_LOGO_SEDUC,
+  CabecalhoSistema,
+} from './componentes/CabecalhoSistema';
 import { CatalogoItens } from './componentes/CatalogoItens';
 import { IndicadoresResumo } from './componentes/IndicadoresResumo';
 import { ModalRegistrarItem } from './componentes/ModalRegistrarItem';
@@ -44,6 +48,8 @@ export default function App() {
   const [itemParaSolicitar, definirItemParaSolicitar] =
     useState<ItemEncontrado | null>(null);
   const [avisoAtual, definirAvisoAtual] = useState<AvisoInterface | null>(null);
+  const [erroLogoSeduc, definirErroLogoSeduc] = useState(false);
+  const [erroLogoCezgRodape, definirErroLogoCezgRodape] = useState(false);
 
   // Salva automaticamente qualquer mudança na lista no localStorage
   useEffect(() => {
@@ -304,16 +310,42 @@ export default function App() {
         )}
       </main>
 
-      {/* Rodapé institucional oficial */}
-      <footer className="mt-8 border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p className="font-semibold text-[#2E3A87]">
-            Zac<span className="text-[#0095DA]">Achei</span> • CETI Zacarias de
-            Góis (1º Ano C e D — Desenvolvimento de Sistemas)
-          </p>
-          <p>
-            Dados salvos localmente no navegador • Etiquetas físico-digitais #AP
-          </p>
+      {/* Rodapé institucional oficial com as logos do CEZG e da SEDUC Piauí */}
+      <footer className="mt-10 border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 text-center sm:text-left">
+            {!erroLogoCezgRodape && (
+              <img
+                src={CAMINHO_LOGO_CEZG}
+                alt="Logo oficial do CETI Zacarias de Góis (CEZG)"
+                onError={() => definirErroLogoCezgRodape(true)}
+                className="h-10 w-10 rounded-lg object-contain ring-1 ring-slate-200/80 shrink-0"
+              />
+            )}
+            <div>
+              <p className="text-xs font-bold text-[#2E3A87] sm:text-sm">
+                Zac<span className="text-[#0095DA]">Achei</span> • CETI Zacarias
+                de Góis
+              </p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                Projeto da turma 1º Ano C e D — Desenvolvimento de Sistemas •
+                Etiquetas #AP
+              </p>
+            </div>
+          </div>
+
+          {!erroLogoSeduc ? (
+            <img
+              src={CAMINHO_LOGO_SEDUC}
+              alt="Secretaria da Educação (SEDUC) — Governo do Piauí"
+              onError={() => definirErroLogoSeduc(true)}
+              className="h-10 w-auto object-contain sm:h-11 shrink-0"
+            />
+          ) : (
+            <p className="text-xs font-semibold text-[#007A33]">
+              Secretaria da Educação (SEDUC) — Governo do Piauí
+            </p>
+          )}
         </div>
       </footer>
 

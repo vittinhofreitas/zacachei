@@ -137,7 +137,7 @@ export function SeloStatusItem({ status }: PropriedadesSeloStatus) {
 
   if (status === 'devolvido') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 whitespace-nowrap shrink-0">
+      <span className="inline-flex items-center gap-1.5 rounded-md bg-[#007A33]/10 px-2.5 py-1 text-xs font-semibold text-[#007A33] whitespace-nowrap shrink-0">
         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
         Devolvido
       </span>
